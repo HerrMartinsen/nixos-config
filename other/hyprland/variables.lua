@@ -1,7 +1,7 @@
 browser = "firefox"
 colorPicker = "hyprpicker"
 editor = "hx"
-fileManager = "dolphin"
+fileManager = "luciole"
 ide = "code"
 launcher = "noctalia msg panel-open launcher"
 mainMod = "SUPER"

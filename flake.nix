@@ -33,6 +33,14 @@
       url = "github:tomsch/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -84,6 +92,8 @@
           extraModules = [
             inputs.spicetify-nix.nixosModules.spicetify
             inputs.noctalia-greeter.nixosModules.default
+            inputs.luciole.nixosModules.default
+            inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
             ./modules/nixos/hyprland.nix
             {
               nixpkgs.config.permittedInsecurePackages = [

@@ -135,6 +135,7 @@
     euro-office-desktopeditors
 
     discord
+    prismlauncher
   ];
 
   services = {
@@ -142,6 +143,7 @@
     blueman.enable = true;
     # framework-control.enable = true;
     fprintd.enable = true;
+    gvfs.enable = true;
     gnome.gnome-keyring.enable = true;
     locate.enable = true;
     pulseaudio.enable = false;
@@ -188,7 +190,11 @@
     # framework-settings.enable = true;
     thunderbird.enable = true;
     git.enable = true;
-    steam.enable = true;
+    luciole.enable = true;
+    steam = {
+      enable = true;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
+    };
     nh = {
       enable = true;
       clean = {
@@ -246,7 +252,12 @@
     starship.enable = true;
   };
 
-  hardware.bluetooth.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    # Switch Pro Controller / Joy-Cons koppeln, bonden aber oft nicht sauber;
+    # ohne das lehnt BlueZ ihre HID-Verbindung ab ("Rejected connection from !bonded device").
+    input.General.ClassicBondedOnly = false;
+  };
   hardware.graphics.enable = true;
 
   system.stateVersion = "25.05";
