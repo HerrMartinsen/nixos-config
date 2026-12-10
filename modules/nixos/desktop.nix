@@ -22,13 +22,14 @@ in
     ./yubikey.nix
   ];
 
-  # Offload builds to hera when it is reachable.
+  # Offload builds to hera when it is reachable (nix.sshServe user on hera).
   nix.distributedBuilds = true;
   nix.buildMachines = [
     {
       hostName = "192.168.1.184";
       system = "x86_64-linux";
-      sshUser = "martin";
+      protocol = "ssh-ng";
+      sshUser = "nix-ssh";
       sshKey = "/root/.ssh/id_ed25519_yoga_remote_builder";
       maxJobs = 9;
       speedFactor = 2;
@@ -56,6 +57,8 @@ in
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
     builders-use-substitutes = true;
+    # Fail fast when hera is unreachable (away from home) and build locally.
+    connect-timeout = 5;
   };
 
   users.users.martin.extraGroups = [

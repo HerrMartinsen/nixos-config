@@ -9,21 +9,17 @@
     efi.canTouchEfiVariables = true;
   };
 
-  # martin must be trusted for framework to use hera as a remote build machine
-  nix.settings.trusted-users = [ "martin" ];
-
-  # dedicated passphrase-less key for nix-daemon (root) on framework to use hera as a remote builder
-  users.users.martin.openssh.authorizedKeys.keyFiles = [
-    ../../keys/id_ed25519_yoga_remote_builder.pub
-  ];
-
-  programs.ssh.extraConfig = "
-        Host github.com
-          HostName github.com
-          User git
-          IdentityFile ~/.ssh/id_ed25519_yoga_nixos
-          IdentitiesOnly yes
-      ";
+  # Remote builder for framework. Creates the `nix-ssh` system user, which sshd
+  # restricts to `nix-daemon --stdio` (no shell, no forwarding, no TTY).
+  # It is a trusted Nix user, which remote builds need.
+  nix.sshServe = {
+    enable = true;
+    protocol = "ssh-ng";
+    write = true;
+    trusted = true;
+    # passphrase-less key used by nix-daemon (root) on framework
+    keys = [ (builtins.readFile ../../keys/id_ed25519_yoga_remote_builder.pub) ];
+  };
 
   # Deploys whatever is pushed to main; flake.lock only changes when you push an update.
   system.autoUpgrade = {

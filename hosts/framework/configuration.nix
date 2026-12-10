@@ -30,6 +30,8 @@
     };
   };
 
+  # Needed to pair Joy-Cons / Pro Controller (they don't bond properly).
+  # Trade-off: also accepts unbonded HID input devices (CVE-2023-45866 class).
   hardware.bluetooth.input.General.ClassicBondedOnly = false;
 
   system.stateVersion = "25.05";
