@@ -51,63 +51,34 @@
       ...
     }@inputs:
     let
+      # role selects modules/nixos/<role>.nix ("desktop" or "server")
       mkHost =
-        {
-          hostname,
-          extraModules ? [ ],
-        }:
+        { hostname, role }:
         nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs;
-            hostname = hostname;
-          };
+          specialArgs = { inherit inputs hostname; };
           modules = [
             ./modules/nixos
+            ./modules/nixos/${role}.nix
             ./hosts/${hostname}/configuration.nix
             inputs.home-manager.nixosModules.default
             ./overlays
-          ]
-          ++ extraModules;
+          ];
         };
     in
     {
       nixosConfigurations = {
-        # Config Laptop
-        yoga = mkHost {
-          hostname = "yoga";
-          extraModules = [
-            inputs.spicetify-nix.nixosModules.spicetify
-            inputs.noctalia-greeter.nixosModules.default
-            ./modules/nixos/hyprland.nix
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "electron-39.8.10"
-              ];
-            }
-          ];
-        };
-        # Config Laptop
+        # Laptop
         framework = mkHost {
           hostname = "framework";
-          extraModules = [
-            inputs.spicetify-nix.nixosModules.spicetify
-            inputs.noctalia-greeter.nixosModules.default
-            inputs.luciole.nixosModules.default
-            inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
-            ./modules/nixos/hyprland.nix
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "electron-39.8.10"
-              ];
-            }
-          ];
+          role = "desktop";
         };
 
+        # Home server / remote builder
         # hermes (Server RGB) and zeus (Server KB): add back once
         # hosts/<name>/ has a real configuration + hardware-configuration.
         hera = mkHost {
           hostname = "hera";
-          extraModules = [ ];
+          role = "server";
         };
       };
 

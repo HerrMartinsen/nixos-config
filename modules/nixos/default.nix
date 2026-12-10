@@ -1,43 +1,53 @@
+# Shared by every host. Role-specific config lives in desktop.nix / server.nix.
+{ pkgs, inputs, ... }:
 {
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  p = config.my.modules.profile;
-in
-{
-  options.my.modules.profile = lib.mkOption {
-    type = lib.types.enum [
-      "yoga"
-      "default"
-    ];
-    default = "default";
-  };
-  config = {
-    my.modules.office.enable = lib.mkDefault (p == "yoga");
-    my.overlays.spotify-wayland.enable = lib.mkDefault (p == "yoga");
-    environment.systemPackages = with pkgs; [
-      htop
-      btop
-      unzip
-      wget
-      yazi
-      bat
-    ];
-
-  };
   imports = [
-    ./fonts.nix
     ./localization.nix
     ./networking.nix
-    ./noctalia.nix
-    ./office.nix
-    ./plymouth.nix
-    ./spotify-wayland.nix
     ./ssh.nix
     ./store.nix
-    ./yubikey.nix
   ];
+
+  nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  users.users.martin = {
+    isNormalUser = true;
+    description = "Martin";
+    extraGroups = [ "wheel" ];
+  };
+
+  environment.variables.EDITOR = "hx";
+  environment.systemPackages = with pkgs; [
+    htop
+    btop
+    unzip
+    wget
+    yazi
+    bat
+    helix
+  ];
+
+  programs = {
+    git.enable = true;
+    nh = {
+      enable = true;
+      clean = {
+        enable = true;
+        extraArgs = "--keep-since 2d --keep 30";
+      };
+      flake = "/home/martin/nixos-config";
+    };
+  };
+
+  # Users are added per role (see desktop.nix).
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    backupFileExtension = "backup";
+  };
 }

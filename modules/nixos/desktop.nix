@@ -1,28 +1,28 @@
+# Graphical machines (Hyprland + noctalia). Hardware specifics stay in hosts/<name>/.
 {
   pkgs,
   inputs,
+  hostname,
   ...
 }:
-
+let
+  system = pkgs.stdenv.hostPlatform.system;
+in
 {
-  imports = [ ./hardware-configuration.nix ];
-
-  boot = {
-    loader = {
-      systemd-boot.enable = true;
-      efi.canTouchEfiVariables = true;
-    };
-    kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
-  };
-
-  # networking.firewall.enable = false; for screen casting
-  powerManagement.enable = true;
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
+  imports = [
+    inputs.spicetify-nix.nixosModules.spicetify
+    inputs.noctalia-greeter.nixosModules.default
+    inputs.luciole.nixosModules.default
+    ./fonts.nix
+    ./hyprland.nix
+    ./noctalia.nix
+    ./office.nix
+    ./plymouth.nix
+    ./spotify-wayland.nix
+    ./yubikey.nix
   ];
 
+  # Offload builds to hera when it is reachable.
   nix.distributedBuilds = true;
   nix.buildMachines = [
     {
@@ -58,34 +58,18 @@
     builders-use-substitutes = true;
   };
 
-  users.users.martin = {
-    isNormalUser = true;
-    description = "Martin";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "input"
-    ];
-  };
+  users.users.martin.extraGroups = [
+    "networkmanager"
+    "input"
+  ];
 
-  home-manager = {
-    extraSpecialArgs = { inherit inputs; };
-    users = {
-      "martin" = {
-        imports = [
-          ./home.nix
-          inputs.noctalia.homeModules.default
-        ];
-      };
-    };
-    backupFileExtension = "backup";
-  };
-
-  nixpkgs.config.allowUnfree = true;
+  home-manager.users.martin.imports = [
+    ../../hosts/${hostname}/home.nix
+    inputs.noctalia.homeModules.default
+  ];
 
   environment.variables = {
     NIXOS_OZONE_WL = "1";
-    EDITOR = "hx";
     NH_ELEVATION_STRATEGY = "run0";
   };
   environment.etc."udisks2/mount_options.conf".text = ''
@@ -108,11 +92,7 @@
     magic-wormhole-rs
     obsidian
 
-    # ntfs3g
-    # udiskie
     openfortivpn
-
-    helix
 
     # zotero
     blender
@@ -129,18 +109,20 @@
     adwaita-icon-theme
 
     claude-code
-    inputs.claude-desktop-nix.packages.x86_64-linux.default
+    inputs.claude-desktop-nix.packages.${system}.default
 
     eduvpn-client
 
     euro-office-desktopeditors
 
     discord
+    prismlauncher
   ];
 
   services = {
     avahi.enable = true;
     blueman.enable = true;
+    gvfs.enable = true;
     gnome.gnome-keyring.enable = true;
     locate.enable = true;
     pulseaudio.enable = false;
@@ -152,12 +134,14 @@
     };
     onedrive.enable = true;
     udisks2.enable = true;
-
   };
+
   security = {
     polkit.enable = true;
     rtkit.enable = true;
+    pam.services.greetd.enableGnomeKeyring = true;
   };
+
   programs = {
     atuin = {
       enable = true;
@@ -175,20 +159,15 @@
     };
     firefox.enable = true;
     thunderbird.enable = true;
-    git.enable = true;
-    steam.enable = true;
-    nh = {
+    luciole.enable = true;
+    steam = {
       enable = true;
-      clean = {
-        enable = true;
-        extraArgs = "--keep-since 2d --keep 30";
-      };
-      flake = "/home/martin/nixos-config";
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
     seahorse.enable = true;
     spicetify =
       let
-        spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.system};
+        spicePkgs = inputs.spicetify-nix.legacyPackages.${system};
       in
       {
         enable = true;
@@ -206,19 +185,19 @@
           User git
           IdentityFile ~/.ssh/id_ed25519_yoga_nixos
           IdentitiesOnly yes
-        
+
         Host gitlab.oth-regensburg.de
           HostName gitlab.oth-regensburg.de
           User git
           IdentityFile ~/.ssh/id_ed25519_yoga_nixos
           IdentitiesOnly yes
-        
+
         Host gralab-05
           HostName gralab-05.oth-regensburg.de
           IdentityFile ~/.ssh/id_ed25519_yoga_nixos
           ForwardX11 yes
           XAuthLocation /run/current-system/sw/bin/xauth
-        
+
         Host im-kigs
           HostName im-kigs.oth-regensburg.de
           IdentityFile ~/.ssh/id_ed25519_yoga_nixos
@@ -227,8 +206,8 @@
           HostName sappzoltura.oth-regensburg.de
           User git
           IdentityFile ~/.ssh/sappz_gitea
-          IdentitiesOnly yes 
- 
+          IdentitiesOnly yes
+
     ";
     };
     starship.enable = true;
@@ -237,13 +216,17 @@
   hardware.bluetooth.enable = true;
   hardware.graphics.enable = true;
 
-  system.stateVersion = "25.05";
-
-  my.modules = {
-    profile = "yoga";
-    ssh.profile = "desktop";
-    office.enable = false;
+  xdg.portal = {
+    extraPortals = [ inputs.luciole.packages.${system}.default ];
+    config.hyprland = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "luciole"
+        "gtk"
+      ];
+    };
   };
-  my.overlays.spotify-wayland.enable = false;
-
 }

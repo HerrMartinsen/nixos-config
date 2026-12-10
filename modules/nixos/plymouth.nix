@@ -1,10 +1,8 @@
 { lib, pkgs, ... }:
 {
   boot = {
-    initrd = {
-      # systemd.enable = lib.mkDefault true;
-      kernelModules = [ "amdgpu" ];
-    };
+    # initrd.systemd.enable = lib.mkDefault true;
+    # GPU driver for early KMS is set per host (hosts/<name>/configuration.nix).
     plymouth = {
       enable = lib.mkDefault true;
       theme = "framework-penguin";

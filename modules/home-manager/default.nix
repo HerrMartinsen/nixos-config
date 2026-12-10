@@ -1,5 +1,4 @@
 {
-  osConfig,
   config,
   lib,
   ...
@@ -29,10 +28,7 @@ in
       stateVersion = "25.05";
       packages = [ ];
     };
-    nixpkgs = {
-      overlays = osConfig.nixpkgs.overlays;
-      config.allowUnfree = true;
-    };
+    # pkgs (overlays, allowUnfree) come from NixOS via home-manager.useGlobalPkgs
     programs.home-manager.enable = true;
 
   };
