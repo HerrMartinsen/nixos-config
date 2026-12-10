@@ -199,7 +199,7 @@
       enable = true;
       clean = {
         enable = true;
-        extraArgs = "--keep-since 2d --keep 3";
+        extraArgs = "--keep-since 2d --keep 30";
       };
       flake = "/home/martin/nixos-config";
     };

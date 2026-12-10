@@ -41,7 +41,7 @@
       enable = true;
       clean = {
         enable = true;
-        extraArgs = "--keep-since 2d --keep 3";
+        extraArgs = "--keep-since 2d --keep 30";
       };
       flake = "/home/martin/nixos-config";
     };
@@ -52,6 +52,13 @@
           IdentityFile ~/.ssh/id_ed25519_yoga_nixos
           IdentitiesOnly yes
       ";
+  };
+
+  # Deploys whatever is pushed to main; flake.lock only changes when you push an update.
+  system.autoUpgrade = {
+    enable = true;
+    flake = "github:HerrMartinsen/nixos-config#hera";
+    dates = "weekly";
   };
 
   my.modules.ssh.profile = "server";

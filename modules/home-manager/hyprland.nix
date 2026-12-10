@@ -1,6 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
+  # Out-of-store symlink: edits to test.lua apply on Hyprland reload, no rebuild needed.
+  xdg.configFile."hypr/test.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/other/hyprland/test.lua";
+
   # Cursor: hyprcursor theme for Hyprland/native Wayland apps,
   # matching XCursor theme for GTK/Xwayland (sizes set in other/hyprland/env.lua)
   home.packages = [ pkgs.rose-pine-hyprcursor ];

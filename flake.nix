@@ -103,16 +103,8 @@
           ];
         };
 
-        # Config Server RGB
-        hermes = mkHost {
-          hostname = "hermes";
-          extraModules = [ ];
-        };
-        # Config Server KB
-        zeus = mkHost {
-          hostname = "zeus";
-          extraModules = [ ];
-        };
+        # hermes (Server RGB) and zeus (Server KB): add back once
+        # hosts/<name>/ has a real configuration + hardware-configuration.
         hera = mkHost {
           hostname = "hera";
           extraModules = [ ];
