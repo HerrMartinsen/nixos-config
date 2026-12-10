@@ -10,6 +10,7 @@
     xwayland.enable = true;
     enable = true;
   };
+  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   environment.systemPackages = with pkgs; [
     kitty
     # rofi
@@ -19,7 +20,6 @@
     # hyprpaper
     brightnessctl
     networkmanagerapplet
-    xdg-desktop-portal-gtk
     hyprpolkitagent
     wl-clipboard
     hyprpicker

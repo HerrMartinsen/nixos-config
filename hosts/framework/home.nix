@@ -3,7 +3,36 @@
   imports = [ ../../modules/home-manager ];
   my.homeManager.profile = "desktop";
 
-  # Use kitty's diff kitten for `git difftool` (kitty only — doesn't work over plain ssh/tty)
+  services.wluma = {
+    enable = true;
+    settings = {
+      als.iio = {
+        path = "/sys/bus/iio/devices";
+        thresholds = {
+          "0" = "night";
+          "20" = "dark";
+          "80" = "dim";
+          "250" = "normal";
+          "500" = "bright";
+          "800" = "outdoors";
+        };
+      };
+      output.backlight = [
+        {
+          name = "eDP-1";
+          path = "/sys/class/backlight/amdgpu_bl1";
+          # also factors in how bright the screen content is; "none" = ambient light only
+          capturer = "wayland";
+        }
+      ];
+      keyboard = [
+        {
+          name = "keyboard-framework";
+          path = "/sys/class/leds/chromeos::kbd_backlight";
+        }
+      ];
+    };
+  };
   programs.git = {
     enable = true;
     settings = {

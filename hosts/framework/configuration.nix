@@ -254,11 +254,23 @@
 
   hardware.bluetooth = {
     enable = true;
-    # Switch Pro Controller / Joy-Cons koppeln, bonden aber oft nicht sauber;
-    # ohne das lehnt BlueZ ihre HID-Verbindung ab ("Rejected connection from !bonded device").
     input.General.ClassicBondedOnly = false;
   };
   hardware.graphics.enable = true;
+
+  xdg.portal = {
+    extraPortals = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+    config.hyprland = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "luciole"
+        "gtk"
+      ];
+    };
+  };
 
   system.stateVersion = "25.05";
 
