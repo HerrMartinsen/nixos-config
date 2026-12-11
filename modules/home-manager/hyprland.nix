@@ -24,6 +24,7 @@
       require("test")
 
       hl.config({
+        render = { cm_auto_hdr = 0 },
         decoration = {
           blur = {
             contrast = 1,

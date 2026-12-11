@@ -75,10 +75,6 @@ in
     NIXOS_OZONE_WL = "1";
     NH_ELEVATION_STRATEGY = "run0";
   };
-  environment.etc."udisks2/mount_options.conf".text = ''
-    [defaults]
-    ntfs:driver=ntfs3g
-  '';
 
   environment.systemPackages = with pkgs; [
     wireguard-tools
