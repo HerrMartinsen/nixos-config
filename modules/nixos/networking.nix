@@ -2,9 +2,7 @@
 {
   networking = {
     hostName = hostname;
-    networkmanager = {
-      enable = true;
-      wifi.powersave = false;
-    };
+    # Wi-Fi power saving is chip-specific: set per host.
+    networkmanager.enable = true;
   };
 }

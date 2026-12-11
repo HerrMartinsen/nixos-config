@@ -13,6 +13,7 @@ in
     inputs.spicetify-nix.nixosModules.spicetify
     inputs.noctalia-greeter.nixosModules.default
     inputs.luciole.nixosModules.default
+    inputs.nix-index-database.nixosModules.nix-index
     ./fonts.nix
     ./hyprland.nix
     ./noctalia.nix
@@ -104,8 +105,6 @@ in
     xauth
     signal-desktop
 
-    comma
-
     remmina
 
     qt6Packages.qtstyleplugin-kvantum
@@ -123,7 +122,15 @@ in
   ];
 
   services = {
-    avahi.enable = true;
+    # mDNS: resolve *.local names and discover network printers
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+    # CUPS; driverless (IPP Everywhere / AirPrint) printers are found via avahi.
+    # Add model-specific drivers to `printing.drivers` if a printer needs them.
+    printing.enable = true;
     blueman.enable = true;
     gvfs.enable = true;
     gnome.gnome-keyring.enable = true;
@@ -154,12 +161,9 @@ in
       enable = true;
       nix-direnv.enable = true;
     };
-    nix-index.enable = true;
-    bash = {
-      interactiveShellInit = ''
-        source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
-      '';
-    };
+    # Prebuilt weekly nix-index database (command-not-found + `, <cmd>`),
+    # no need to run `nix-index` yourself.
+    nix-index-database.comma.enable = true;
     firefox.enable = true;
     thunderbird.enable = true;
     luciole.enable = true;

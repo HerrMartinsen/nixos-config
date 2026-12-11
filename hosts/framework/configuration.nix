@@ -16,6 +16,10 @@
     initrd.kernelModules = [ "amdgpu" ];
   };
 
+  # MT7925 Wi-Fi: power saving on for battery. If you get drops or laggy
+  # SSH/latency spikes, set this back to false (known mt7925e weak spot).
+  networking.networkmanager.wifi.powersave = true;
+
   # networking.firewall.enable = false; for screen casting
   powerManagement.enable = true;
 
