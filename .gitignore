@@ -1,0 +1,6 @@
+# Kept locally, not in git: every flake evaluation copies tracked files into the store.
+/img/wallpaper/
+
+# nix build outputs
+result
+result-*

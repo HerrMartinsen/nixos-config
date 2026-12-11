@@ -24,11 +24,3 @@ hl.window_rule({
     },
     workspace = "special:music",
 })
-
-hl.window_rule({
-    match = {
-        class = "clipse",
-    },
-    float = true,
-    size = "622 652",
-})

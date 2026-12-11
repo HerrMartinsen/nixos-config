@@ -29,6 +29,7 @@
     yazi
     bat
     helix
+    kitty
   ];
 
   programs = {

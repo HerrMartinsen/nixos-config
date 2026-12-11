@@ -12,20 +12,14 @@
   };
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   environment.systemPackages = with pkgs; [
-    kitty
-    # rofi
+    # kitty comes from home-manager (programs.kitty)
     pavucontrol
-    # waybar
     libnotify
-    # hyprpaper
     brightnessctl
     networkmanagerapplet
     hyprpolkitagent
     wl-clipboard
     hyprpicker
-    # hyprlock
-    # hypridle
-    # wlogout
     grimblast
     ntfs3g
     udiskie

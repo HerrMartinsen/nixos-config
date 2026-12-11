@@ -14,33 +14,22 @@ in
     ];
   };
   config = {
-    my.homeManager = {
-      # hyprland.enable = hmp == "desktop";
-      # helix.enable = true;
-      # kitty.enable = hmp == "desktop";
-      # waybar.enable = hmp == "desktop";
-      vscode.enable = hmp == "desktop";
-      # clipboard.enable = hmp == "desktop";
-    };
+    my.homeManager.vscode.enable = hmp == "desktop";
     home = {
       username = "martin";
       homeDirectory = "/home/martin";
       stateVersion = "25.05";
-      packages = [ ];
     };
     # pkgs (overlays, allowUnfree) come from NixOS via home-manager.useGlobalPkgs
     programs.home-manager.enable = true;
-
   };
+  # clipboard history: noctalia's built-in service (Super+V)
   imports = [
-    ./clipboard.nix
-    #./firefox.nix
     ./helix.nix
     ./hyprland.nix
-    ./hyprpaper.nix
     ./kitty.nix
     ./noctalia.nix
+    ./ssh.nix
     ./vscode.nix
-    # ./waybar.nix
   ];
 }

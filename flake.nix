@@ -78,13 +78,13 @@
         };
 
         # Home server / remote builder
-        # hermes (Server RGB) and zeus (Server KB): add back once
-        # hosts/<name>/ has a real configuration + hardware-configuration.
         hera = mkHost {
           hostname = "hera";
           role = "server";
         };
       };
 
+      # `nix fmt` formats every .nix file in the repo
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
     };
 }

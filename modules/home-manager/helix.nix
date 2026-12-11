@@ -8,6 +8,7 @@
       nixfmt
       nixd
       ltex-ls-plus
+      texlab
       lua-language-server
       tree-sitter
     ];

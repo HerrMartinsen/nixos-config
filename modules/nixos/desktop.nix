@@ -19,7 +19,6 @@ in
     ./noctalia.nix
     ./office.nix
     ./plymouth.nix
-    ./spotify-wayland.nix
     ./yubikey.nix
   ];
 
@@ -83,11 +82,8 @@ in
 
   environment.systemPackages = with pkgs; [
     wireguard-tools
-    kdePackages.dolphin
-    nautilus
 
     karere
-    spotify-player
 
     zulip
     feh
@@ -96,9 +92,6 @@ in
     magic-wormhole-rs
     obsidian
 
-    openfortivpn
-
-    # zotero
     blender
     atril
 
@@ -185,38 +178,7 @@ in
           catJamSynced
         ];
       };
-    ssh = {
-      extraConfig = "
-        Host github.com
-          HostName github.com
-          User git
-          IdentityFile ~/.ssh/id_ed25519_yoga_nixos
-          IdentitiesOnly yes
-
-        Host gitlab.oth-regensburg.de
-          HostName gitlab.oth-regensburg.de
-          User git
-          IdentityFile ~/.ssh/id_ed25519_yoga_nixos
-          IdentitiesOnly yes
-
-        Host gralab-05
-          HostName gralab-05.oth-regensburg.de
-          IdentityFile ~/.ssh/id_ed25519_yoga_nixos
-          ForwardX11 yes
-          XAuthLocation /run/current-system/sw/bin/xauth
-
-        Host im-kigs
-          HostName im-kigs.oth-regensburg.de
-          IdentityFile ~/.ssh/id_ed25519_yoga_nixos
-
-        Host sappzoltura.oth-regensburg.de
-          HostName sappzoltura.oth-regensburg.de
-          User git
-          IdentityFile ~/.ssh/sappz_gitea
-          IdentitiesOnly yes
-
-    ";
-    };
+    # SSH client hosts: modules/home-manager/ssh.nix
     starship.enable = true;
   };
 

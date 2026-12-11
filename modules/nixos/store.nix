@@ -5,13 +5,7 @@
 
   # system.autoUpgrade is set per host: without `flake` it falls back to
   # channels and fails on this flake-only setup. Laptops update via nh.
+  # Garbage collection: programs.nh.clean (default.nix), not nix.gc.
 
-  nix = {
-    # gc = {
-    #   automatic = true;
-    #   dates = "daily";
-    #   options = "--delete-older-than 10d";
-    # };
-    settings.auto-optimise-store = true;
-  };
+  nix.settings.auto-optimise-store = true;
 }
