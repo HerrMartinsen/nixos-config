@@ -108,6 +108,7 @@ in
 
     discord
     prismlauncher
+    glow
   ];
 
   services = {
