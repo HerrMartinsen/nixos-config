@@ -31,6 +31,10 @@ in
         IdentityFile = "~/.ssh/sappz_gitea";
         IdentitiesOnly = true;
       };
+      "hera" = {
+        HostName = "192.168.1.184";
+        IdentityFile = mainKey;
+      };
     };
   };
 }
