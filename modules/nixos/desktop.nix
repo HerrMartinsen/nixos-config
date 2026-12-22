@@ -176,7 +176,30 @@ in
         ];
       };
     # SSH client hosts: modules/home-manager/ssh.nix
-    starship.enable = true;
+    # Git prompt in Oh-My-Posh style (default Starship colors)
+    starship = {
+      enable = true;
+      settings = {
+        git_branch = {
+          symbol = " "; # nf-pl-branch
+          format = "on [$symbol$branch]($style) ";
+        };
+
+        git_status = {
+          format = "([($ahead_behind)( $conflicted$untracked$modified$deleted)( $staged)( $stashed)]($style) )";
+          up_to_date = "≡";
+          ahead = "↑\${count}";
+          behind = "↓\${count}";
+          diverged = "↑\${ahead_count} ↓\${behind_count}";
+          conflicted = " !\${count}";
+          untracked = " ?\${count}";
+          modified = " ~\${count}";
+          deleted = " -\${count}";
+          staged = " +\${count}";
+          stashed = " \${count}";
+        };
+      };
+    };
   };
 
   hardware.bluetooth.enable = true;
