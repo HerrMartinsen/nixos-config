@@ -49,6 +49,7 @@
           no_update_news = true,
         },
         general = {
+          layout = "scrolling",
           resize_on_border = true,
           extend_border_grab_area = 20,
           hover_icon_on_border = true,
@@ -70,6 +71,7 @@
     '';
     extraLuaFiles = {
       "a_variables".content = ../../other/hyprland/variables.lua;
+      "animation".content = ../../other/hyprland/animation.lua;
       "bind".content = ../../other/hyprland/bind.lua;
       "env".content = ../../other/hyprland/env.lua;
       "monitor".content = ../../other/hyprland/monitor.lua;
