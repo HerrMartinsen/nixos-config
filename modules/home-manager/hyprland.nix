@@ -50,6 +50,8 @@
         },
         general = {
           layout = "scrolling",
+          gaps_in = 5,
+          gaps_out = 10,
           resize_on_border = true,
           extend_border_grab_area = 20,
           hover_icon_on_border = true,
