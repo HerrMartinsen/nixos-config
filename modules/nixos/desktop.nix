@@ -156,6 +156,7 @@ in
     nix-index-database.comma.enable = true;
     firefox.enable = true;
     thunderbird.enable = true;
+    kdeconnect.enable = true;
     luciole.enable = true;
     steam = {
       enable = true;

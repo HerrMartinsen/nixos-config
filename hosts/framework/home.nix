@@ -17,4 +17,7 @@
       alias.kd = "difftool --no-symlinks --dir-diff";
     };
   };
+  # The daemon comes from programs.kdeconnect (NixOS: package, firewall,
+  # XDG autostart + D-Bus activation); only the tray indicator lives here.
+  services.kdeconnect.indicator = true;
 }
