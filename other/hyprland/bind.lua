@@ -1,6 +1,11 @@
 -- hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitty"), { description = "Open my favourite terminal" })
 
-hl.bind("Print", hl.dsp.exec_cmd("grimblast --freeze --notify copysave screen"), { description = "Screenshot" })
+hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"), { description = "Screenshot Fullscreen" })
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { description = "Screenshot Region" })
+hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-window"),
+  { description = "Screenshot Window" })
+hl.bind(mainMod .. " + CTRL + Print", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"),
+  { description = "Screenshot Annotate" })
 -- hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("rofi -show window"),{description=""})
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("noctalia msg panel-toggle session"), { description = "Session menu" })
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("noctalia msg window-switcher"), { description = "Window switcher" })
@@ -13,13 +18,10 @@ hl.bind(mainMod .. " + CTRL + W", hl.dsp.window.fullscreen({ mode = "fullscreen"
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(terminal .. " " .. editor), { description = "Open Editor: " .. editor })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launcher), { description = "Open Launcher" })
 -- hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("$rofi-todo"),{description=""})
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("grimblast --freeze --notify copysave active"), { description = "Screenshot" })
-hl.bind(mainMod .. " + ALT + Z", hl.dsp.exec_cmd("grimblast --freeze --notify copysave area"),
-  { description = "Screenshot area" })
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(ide), { description = "Open IDE: " .. ide })
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.window.pseudo(), { description = "Toggle window pseudo" })
-hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd(colorPicker .. " | wl-copy"),
-  { description = "Open colorPicker: " .. colorPicker })
+hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("noctalia msg color-pick"),
+  { description = "Open color picker " })
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(terminal .. " " .. monitor_config), { description = "Open Monitor Config" })
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManager), { description = "Open file manager: " .. fileManager })
 hl.bind(mainMod .. " + C", hl.dsp.window.close(), { description = "Close Window" })

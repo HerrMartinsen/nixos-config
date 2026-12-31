@@ -1,5 +1,4 @@
 browser = "firefox"
-colorPicker = "hyprpicker"
 editor = "hx"
 fileManager = "luciole"
 ide = "code"

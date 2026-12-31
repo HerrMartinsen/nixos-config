@@ -19,8 +19,6 @@
     networkmanagerapplet
     hyprpolkitagent
     wl-clipboard
-    hyprpicker
-    grimblast
     ntfs3g
     udiskie
     hyprmon
