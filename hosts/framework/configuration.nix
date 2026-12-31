@@ -54,6 +54,8 @@ in
   # Trade-off: also accepts unbonded HID input devices (CVE-2023-45866 class).
   hardware.bluetooth.input.General.ClassicBondedOnly = false;
 
+  # Start edgepad after WAYLAND_DISPLAY is set
+  systemd.user.services.edgepad.after = [ "graphical-session.target" ];
   services.edgepad = {
     enable = true;
     users.martin.settings = {
@@ -76,7 +78,7 @@ in
         # A slider and swipes cannot share one edge, so there is no bottom swipe.
         {
           zone = "bottom";
-          step = 0.12;
+          step = 0.08;
           right = switcher [ ];
           left = switcher [ "reverse" ];
           on_release.key = "KEY_ENTER";
