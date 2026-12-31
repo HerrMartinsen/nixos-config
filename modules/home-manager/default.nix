@@ -25,6 +25,7 @@ in
   };
   # clipboard history: noctalia's built-in service (Super+V)
   imports = [
+    ./claude-desktop.nix
     ./helix.nix
     ./hyprland.nix
     ./kitty.nix
