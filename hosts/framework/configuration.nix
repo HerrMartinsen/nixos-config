@@ -1,6 +1,22 @@
 # Framework 13 (AMD AI 300). Role: desktop (see modules/nixos/desktop.nix).
-{ inputs, ... }:
+{
+  inputs,
+  config,
+  lib,
+  ...
+}:
 
+let
+  noctalia = lib.getExe' config.home-manager.users.martin.programs.noctalia.package "noctalia";
+  switcher =
+    args:
+    [
+      noctalia
+      "msg"
+      "window-switcher"
+    ]
+    ++ args;
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -37,6 +53,61 @@
   # Needed to pair Joy-Cons / Pro Controller (they don't bond properly).
   # Trade-off: also accepts unbonded HID input devices (CVE-2023-45866 class).
   hardware.bluetooth.input.General.ClassicBondedOnly = false;
+
+  services.edgepad = {
+    enable = true;
+    users.martin.settings = {
+      sliders = [
+        # left: volume
+        {
+          zone = "left";
+          up.key = "KEY_VOLUMEUP";
+          down.key = "KEY_VOLUMEDOWN";
+        }
+        # right: brightness
+        {
+          zone = "right";
+          up.key = "KEY_BRIGHTNESSUP";
+          down.key = "KEY_BRIGHTNESSDOWN";
+        }
+        # bottom: noctalia window switcher. The first step opens it, each further
+        # step moves the selection; lifting the finger sends Enter (the switcher
+        # has exclusive keyboard focus) to jump to the selected window.
+        # A slider and swipes cannot share one edge, so there is no bottom swipe.
+        {
+          zone = "bottom";
+          step = 0.12;
+          right = switcher [ ];
+          left = switcher [ "reverse" ];
+          on_release.key = "KEY_ENTER";
+          on_cancel = switcher [ "close" ];
+        }
+      ];
+      gestures = [
+        {
+          zone = "left";
+          direction = "tap";
+          action.key = "KEY_MUTE";
+        }
+        # top: media control
+        {
+          zone = "top";
+          direction = "tap";
+          action.key = "KEY_PLAYPAUSE";
+        }
+        {
+          zone = "top";
+          direction = "left";
+          action.key = "KEY_PREVIOUSSONG";
+        }
+        {
+          zone = "top";
+          direction = "right";
+          action.key = "KEY_NEXTSONG";
+        }
+      ];
+    };
+  };
 
   system.stateVersion = "25.05";
 }

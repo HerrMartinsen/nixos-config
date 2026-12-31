@@ -201,6 +201,7 @@ in
         };
       };
     };
+    zoxide.enable = true;
   };
 
   hardware.bluetooth.enable = true;
