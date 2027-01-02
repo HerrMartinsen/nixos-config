@@ -59,6 +59,7 @@ in
   services.edgepad = {
     enable = true;
     users.martin.settings = {
+      edge_width = 0.05;
       sliders = [
         # left: volume
         {
